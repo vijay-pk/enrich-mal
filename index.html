@@ -3485,18 +3485,6 @@
             white-space: nowrap
         }
 
-        .hero-weight-heading .weight-letter {
-            font-family: inherit !important;
-            font-weight: inherit;
-            font-variation-settings: 'wght' 800, 'wdth' 100;
-            transition: font-variation-settings .7s cubic-bezier(.22, 1, .36, 1);
-            transition-delay: var(--weight-delay, 0ms)
-        }
-
-        .hero-weight-heading.is-weight-active .weight-letter {
-            font-variation-settings: 'wght' 900, 'wdth' 100
-        }
-
         section.hero .copy>.rating {
             margin-bottom: 20px
         }
@@ -3514,11 +3502,6 @@
             }
         }
 
-        @media(prefers-reduced-motion:reduce) {
-            .hero-weight-heading .weight-letter {
-                transition: none !important
-            }
-        }
     </style>
     <style id="gallery-main-above-horizontal-thumbnails">
         #offer .ebook-gallery {
@@ -6794,7 +6777,7 @@ main .review-avatar-group img.review-avatars-photo,
         }
 
         main section.hero .copy .hero-desc-highlight {
-            background: #dcfce7;
+            background: #e8f2ff;
             color: #14532d;
             padding: .08em .32em;
             border-radius: 6px;
@@ -6934,6 +6917,13 @@ footer#colophon.site-footer a:focus-visible{outline:2px solid #fff;outline-offse
 }
 </style>
 <script>document.documentElement.classList.add('ee-js')</script>
+<style id="hero-cta-group-10pct">
+main section.hero .copy .hero-purchase-stack{zoom:1.1}
+@media (max-width:380px) and (orientation:portrait){
+main section.hero .copy .hero-purchase-stack{width:100%!important}
+main section.hero .copy .hero-purchase-stack .hero-bundle-button{min-width:0!important;width:100%!important;padding-inline:8px!important}
+}
+</style>
 </head>
 
 <body><a class="skip" href="#main">Skip to content</a>
@@ -7596,18 +7586,6 @@ footer#colophon.site-footer a:focus-visible{outline:2px solid #fff;outline-offse
             if ('ResizeObserver' in window) new ResizeObserver(requestUpdate).observe(bar);
             update();
         })();</script>
-    <script id="hero-weight-hover-animation">
-        (() => {
-            const heading = document.querySelector('.hero-weight-heading'); if (!heading) return;
-            const reduced = matchMedia('(prefers-reduced-motion: reduce)'); if (reduced.matches) return;
-            // Segment whole Malayalam graphemes so vowel signs and conjuncts stay together.
-            if (!('Segmenter' in Intl)) return;
-            const segmenter = new Intl.Segmenter('ml', { granularity: 'grapheme' }); const letters = [];
-            heading.querySelectorAll('.hero-headline-line').forEach(line => { const text = line.textContent; line.textContent = ''; line.setAttribute('aria-hidden', 'true'); text.split(/(\s+)/).forEach(word => { if (/^\s+$/.test(word)) { line.append(document.createTextNode(word)); return; } const wrap = document.createElement('span'); wrap.style.whiteSpace = 'nowrap'; for (const { segment } of segmenter.segment(word)) { const span = document.createElement('span'); span.className = 'weight-letter'; span.textContent = segment; letters.push(span); wrap.append(span); } line.append(wrap); }); });
-            const order = letters.map((_, i) => i); for (let i = order.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1));[order[i], order[j]] = [order[j], order[i]]; } letters.forEach((letter, i) => letter.style.setProperty('--weight-delay', `${order[i] * 22}ms`));
-            let timer; heading.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') heading.classList.add('is-weight-active') }); heading.addEventListener('pointerleave', () => heading.classList.remove('is-weight-active')); heading.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') { clearTimeout(timer); heading.classList.add('is-weight-active'); timer = setTimeout(() => heading.classList.remove('is-weight-active'), 1400); } });
-        })();
-    </script>
     <script id="manual-product-gallery-script">
         (() => {
             const g = document.querySelector('.manual-product-gallery'); if (!g) return; const rail = g.querySelector('.manual-gallery-slides'), buttons = [...g.querySelectorAll('.manual-gallery-thumb')], reduced = matchMedia('(prefers-reduced-motion:reduce)');
