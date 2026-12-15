@@ -6897,6 +6897,28 @@ main section.hero .copy .hero-purchase-stack .hero-bundle-button{min-width:0!imp
             #offer .offer-faq * { transition: none !important }
         }
     </style>
+    <style id="sticky-and-heading-refinements">
+        /* 2. Desktop only (>=1025px): hide the top rating/offer sticky bar */
+        @media screen and (min-width:1025px) {
+            html body .sticky-offer, html body.sticky-visible .sticky-offer { display: none !important }
+        }
+        /* 3. Desktop only: bottom purchase bar */
+        @media screen and (min-width:1025px) {
+            .scroll-offer-title small { display: none !important }
+            .scroll-offer-time { align-items: center !important }
+            .scroll-offer-time > span { font-size: 17px !important; font-weight: 850 !important; line-height: 1.2 !important; margin: 0 !important; text-transform: capitalize }
+        }
+        /* 4. eBook sticky heading: single prominent line, subtle matching bottom arcs */
+        #books .esc-head { border-radius: 0 0 12px 12px }
+        #books .esc-head h2 { white-space: nowrap }
+        @media (min-width:681px), (orientation:landscape) { #books .esc-head h2 { font-size: 26px !important } }
+        @media screen and (min-width:1025px) { #books .esc-head h2 { font-size: 30px !important } }
+        @media (max-width:680px) and (orientation:portrait) { #books .esc-head h2 { font-size: min(22px, calc((100vw - 48px) / 17.6)) !important } }
+        /* 5. Malayalam heading: exactly two lines */
+        @media (max-width:680px) and (orientation:portrait) {
+            main section.final-offer-fullwidth.wrap>h2.reference-bundle-heading { font-size: min(23px, calc((100vw - 40px) / 19.2)) !important; padding: 0 8px 16px !important }
+        }
+    </style>
 </head>
 
 <body><a class="skip" href="#main">Skip to content</a>
@@ -6915,13 +6937,12 @@ main section.hero .copy .hero-purchase-stack .hero-bundle-button{min-width:0!imp
         <div class="top-offer-title"><strong>Complete English Learning Bundle</strong><small>29 PDF eBooks · ₹479</small></div>
         <div class="top-offer-time"><span>Offer ends in</span><strong data-offer-countdown>01:00:00</strong></div>
         <span class="top-offer-buy">Buy Now · ₹479</span>
-        <div class="top-offer-mobile-banner" role="group" aria-label="Limited time combo offer, 84 percent off with instant access">
+        <div class="top-offer-mobile-banner" role="group" aria-label="Limited time combo offer">
             <div class="top-offer-mobile-proof">
                 <svg class="top-offer-mobile-crown top-offer-clock" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.4" fill="none" stroke="#ffc900" stroke-width="2.4"/><path d="M12 6.7V12l3.7 2.4" fill="none" stroke="#ffc900" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
                 <strong>Limited Time Combo Offer</strong>
                 <svg class="top-offer-mobile-crown top-offer-clock" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.4" fill="none" stroke="#ffc900" stroke-width="2.4"/><path d="M12 6.7V12l3.7 2.4" fill="none" stroke="#ffc900" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </div>
-            <span class="top-offer-mobile-access">84% OFF <span aria-hidden="true">|</span> Instant Access</span>
         </div>
     </div>
 </aside>
@@ -7220,8 +7241,7 @@ main section.hero .copy .hero-purchase-stack .hero-bundle-button{min-width:0!imp
                 <div class="ebook-showcase" id="books" aria-labelledby="esc-heading">
 <div class="esc-scope">
 <header class="esc-head">
-<h2 id="esc-heading">Explore Combo Bundle</h2>
-<p class="esc-combo-pill">29 Ebooks | One Price | Combo Offer</p>
+<h2 id="esc-heading">29 Books Combo Bundle | One Price</h2>
 </header>
 <div class="esc-grid">
 <div class="esc-stage" aria-live="polite">
@@ -7405,10 +7425,8 @@ main section.hero .copy .hero-purchase-stack .hero-bundle-button{min-width:0!imp
             </div>
         </section>
         <section class="section wrap final-offer-fullwidth">
-            <h2 class="center ml-text reference-bundle-heading" lang="ml"><span>ഇംഗ്ലീഷ്
-                    പഠനത്തിന്</span><span>വേണ്ടതെല്ലാം –</span><span>ഒരു bundle-ൽ</span></h2>
+            <h2 class="center ml-text reference-bundle-heading" lang="ml"><span>ഇംഗ്ലീഷ് പഠനത്തിന് വേണ്ടതെല്ലാം –</span><span>ഒരു bundle-ൽ</span></h2>
             <div class="final">
-                <p><span class="pill">29 e-books included</span></p>
                 <h2 class="bundle-title-strong">Complete English Learning Bundle</h2>
                 <div class="book-loops" role="region" aria-label="English e-book covers in two moving rows"
                     tabindex="0">
@@ -7545,8 +7563,7 @@ main section.hero .copy .hero-purchase-stack .hero-bundle-button{min-width:0!imp
                         </div>
                     </div>
                 </div>
-                <p>29 English-learning eBooks, Malayalam meanings, and a convenient digital format. Choose a topic and
-                    learn at your own pace.</p><a class="cta black purchase"
+                <a class="cta black purchase"
                     href="https://enrichedenglish.com/checkout/?add-to-cart=6578&amp;quantity=1">Get all 29 eBooks for
                     ₹479</a>
             </div>
@@ -7602,7 +7619,7 @@ main section.hero .copy .hero-purchase-stack .hero-bundle-button{min-width:0!imp
             function renderTimer() { const elapsed = Math.max(0, Date.now() - epoch); const remaining = Math.ceil((duration - elapsed % duration) / 1000); const time = [Math.floor(remaining / 3600), Math.floor(remaining % 3600 / 60), remaining % 60].map(n => String(n).padStart(2, '0')).join(':'); document.querySelectorAll('[data-offer-countdown]').forEach(el => el.textContent = time); }
             renderTimer(); setInterval(renderTimer, 1000); document.addEventListener('visibilitychange', renderTimer);
         })();</script>
-    <aside class="scroll-offer-bar" aria-label="Bundle offer" aria-hidden="true" inert>
+    <aside class="scroll-offer-bar" aria-label="Bundle offer">
         <div class="scroll-offer-inner">
             <div class="scroll-offer-title"><strong>Complete English Learning Bundle</strong><small>29 PDF eBooks ·
                     ₹479</small></div>
