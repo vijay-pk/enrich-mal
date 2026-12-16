@@ -6920,6 +6920,15 @@ main section.hero .copy .hero-purchase-stack .hero-bundle-button{min-width:0!imp
 main section.hero .hero-purchase-stack a.hero-bundle-button{cursor:pointer!important;text-decoration:none!important}
 main section.hero .hero-purchase-stack a.hero-bundle-button:focus-visible{outline:3px solid #facc15!important;outline-offset:3px!important}
 </style>
+<style id="whatsapp-above-bottom-bar">
+/* Lift WhatsApp above whichever purchase bar sits at the bottom while it is shown. */
+@media (max-width:680px) and (orientation:portrait) {
+    html body.sticky-visible .whatsapp-floating { bottom: calc(var(--wa-bar-phone, 92px) + 12px) !important; z-index: 10050 !important }
+}
+@media (min-width:681px), (orientation:landscape) {
+    html body.sticky-visible .whatsapp-floating { bottom: calc(var(--wa-bar-wide, 66px) + 12px) !important; z-index: 10050 !important }
+}
+</style>
 </head>
 
 <body><a class="skip" href="#main">Skip to content</a>
@@ -7934,6 +7943,18 @@ main section.hero .hero-purchase-stack a.hero-bundle-button:focus-visible{outlin
 if(!('IntersectionObserver' in window)){root.classList.remove('ee-js');return;}
 var io=new IntersectionObserver(function(entries){entries.forEach(function(entry){if(!entry.isIntersecting)return;var el=entry.target;el.classList.add('ee-in');io.unobserve(el);setTimeout(function(){el.style.removeProperty('--ee-d');},900);});},{threshold:.15,rootMargin:'0px 0px -6% 0px'});
 document.querySelectorAll('#colophon .ee-footer-reveal').forEach(function(el,i){el.style.setProperty('--ee-d',(i*70)+'ms');io.observe(el);});})();
+</script>
+<script id="whatsapp-bar-height-script">
+(() => {
+    const bars = { '--wa-bar-phone': '.sticky-offer', '--wa-bar-wide': '.scroll-offer-bar' };
+    Object.entries(bars).forEach(([name, selector]) => {
+        const bar = document.querySelector(selector);
+        if (!bar) return;
+        const set = () => { if (bar.offsetHeight) document.documentElement.style.setProperty(name, bar.offsetHeight + 'px'); };
+        if ('ResizeObserver' in window) new ResizeObserver(set).observe(bar);
+        set();
+    });
+})();
 </script>
 </body>
 
