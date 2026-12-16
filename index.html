@@ -6947,6 +6947,17 @@ html body main .proof p.proof-customer-description:not(#_):not(#__),
     #books .esc-list:not(#_) { padding-bottom: 16px !important }
 }
 </style>
+<style id="combo-badge-one-line">
+/* Phones: the badge gets its own full-width line at the bottom of the card. */
+@media (max-width:599px) and (orientation:portrait) {
+    #books .esc-feature:not(#_) { padding-bottom: 38px !important }
+    #books .esc-feature p.esc-included:not(#_) { position: absolute !important; left: 0 !important; right: 0 !important; bottom: 9px !important; margin: 0 auto !important; width: max-content !important; max-width: calc(100% - 16px) !important; white-space: nowrap !important; padding: 4px 12px !important; font-size: 10.5px !important }
+}
+/* Landscape phones: keep the existing position, never wrap. */
+@media (orientation:landscape) and (max-height:500px) {
+    #books .esc-feature p.esc-included:not(#_) { white-space: nowrap !important }
+}
+</style>
 </head>
 
 <body><a class="skip" href="#main">Skip to content</a>
@@ -7272,7 +7283,7 @@ html body main .proof p.proof-customer-description:not(#_):not(#__),
 <div class="esc-info">
 <h3 class="esc-title"></h3>
 <p class="esc-value">Individual price <del class="esc-price"></del></p>
-<p class="esc-included"><span class="esc-inc-d">Included in Your Combo Pack ✓</span><span class="esc-inc-m">Included in 29 eBook Combo Pack ✓</span></p>
+<p class="esc-included"><span class="esc-inc-d">Included in Your Combo Pack ✓</span><span class="esc-inc-m">Included in Your Combo Pack ✓</span></p>
 <p class="esc-bundle-note">All 29 eBooks · <del>₹2999</del> <strong>₹479</strong></p>
 </div>
 <div class="esc-progress" aria-hidden="true"><i></i></div>
