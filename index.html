@@ -6967,15 +6967,16 @@ html body .sticky-offer-risk > span { background: #24ad49 !important; color: #ff
 <style id="ringing-banner-clocks">
 /* Alarm clocks on both sides of the promo text, rocking from the top like a ringing alarm. */
 html body .top-offer-mobile-proof { gap: clamp(8px, 1.2vw, 16px) !important }
-html body .top-offer-mobile-proof svg.ringing-clock {
-    width: 20px !important; height: 20px !important; flex: 0 0 auto !important; overflow: visible !important;
-    transform-origin: 50% 0; animation: banner-clock-ring .7s ease-in-out infinite;
+html body .top-offer-mobile-proof span.ringing-clock {
+    display: inline-block !important; flex: 0 0 auto !important; line-height: 1 !important;
+    font-family: "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif !important;
+    font-size: 20px !important; transform-origin: 50% 0; animation: banner-clock-ring .7s ease-in-out infinite;
 }
 @media (min-width:681px), (orientation:landscape) {
-    html body .top-offer-mobile-proof svg.ringing-clock { width: 22px !important; height: 22px !important }
+    html body .top-offer-mobile-proof span.ringing-clock { font-size: 22px !important }
 }
 @media screen and (min-width:1025px) {
-    html body .top-offer-mobile-proof svg.ringing-clock { width: 26px !important; height: 26px !important }
+    html body .top-offer-mobile-proof span.ringing-clock { font-size: 26px !important }
 }
 @keyframes banner-clock-ring {
     0%, 100% { transform: rotate(0deg) }
@@ -6985,7 +6986,7 @@ html body .top-offer-mobile-proof svg.ringing-clock {
     80% { transform: rotate(12deg) }
 }
 @media (prefers-reduced-motion:reduce) {
-    html body .top-offer-mobile-proof svg.ringing-clock { animation: none }
+    html body .top-offer-mobile-proof span.ringing-clock { animation: none }
 }
 </style>
 </head>
@@ -7008,9 +7009,9 @@ html body .top-offer-mobile-proof svg.ringing-clock {
         <span class="top-offer-buy">Buy Now · ₹479</span>
         <div class="top-offer-mobile-banner" role="group" aria-label="Limited time combo offer">
             <div class="top-offer-mobile-proof">
-                <svg class="top-offer-mobile-crown top-offer-clock ringing-clock" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="#ffc900" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="7.6"/><path d="M12 9v4l2.8 1.8"/><path d="M2.6 7.2 6.8 3.4M21.4 7.2 17.2 3.4M12 5.4V2.4M10.4 2.4h3.2M6.6 18.6l-2.2 2.8M17.4 18.6l2.2 2.8"/></g></svg>
+                <span class="ringing-clock" aria-hidden="true">⏰️</span>
                 <strong>Limited Time Combo Offer</strong>
-                <svg class="top-offer-mobile-crown top-offer-clock ringing-clock" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="#ffc900" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="7.6"/><path d="M12 9v4l2.8 1.8"/><path d="M2.6 7.2 6.8 3.4M21.4 7.2 17.2 3.4M12 5.4V2.4M10.4 2.4h3.2M6.6 18.6l-2.2 2.8M17.4 18.6l2.2 2.8"/></g></svg>
+                <span class="ringing-clock" aria-hidden="true">⏰️</span>
             </div>
         </div>
     </div>
