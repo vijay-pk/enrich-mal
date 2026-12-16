@@ -6965,25 +6965,18 @@ html body main section.hero .hero-risk-free-note > span,
 html body .sticky-offer-risk > span { background: #24ad49 !important; color: #fff !important }
 </style>
 <style id="ringing-banner-clocks">
-/* Alarm clocks on both sides of the promo text, rocking from the top like a ringing alarm. */
+/* Alarm clocks on both sides of the promo text, vibrating exactly like the countdown clock. */
 html body .top-offer-mobile-proof { gap: clamp(8px, 1.2vw, 16px) !important }
 html body .top-offer-mobile-proof span.ringing-clock {
     display: inline-block !important; flex: 0 0 auto !important; line-height: 1 !important;
     font-family: "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif !important;
-    font-size: 20px !important; transform-origin: 50% 0; animation: banner-clock-ring .7s ease-in-out infinite;
+    font-size: 20px !important; transform-origin: 50% 50%; animation: offer2-vibrate .6s linear infinite;
 }
 @media (min-width:681px), (orientation:landscape) {
     html body .top-offer-mobile-proof span.ringing-clock { font-size: 22px !important }
 }
 @media screen and (min-width:1025px) {
     html body .top-offer-mobile-proof span.ringing-clock { font-size: 26px !important }
-}
-@keyframes banner-clock-ring {
-    0%, 100% { transform: rotate(0deg) }
-    20% { transform: rotate(-16deg) }
-    40% { transform: rotate(16deg) }
-    60% { transform: rotate(-12deg) }
-    80% { transform: rotate(12deg) }
 }
 @media (prefers-reduced-motion:reduce) {
     html body .top-offer-mobile-proof span.ringing-clock { animation: none }
